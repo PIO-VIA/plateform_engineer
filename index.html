@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Platform Engineer Roadmap — Débutant → Expert</title>
+  <meta name="description" content="Roadmap complète pour devenir un expert Platform Engineer, de débutant à professionnel international. Linux, Docker, Kubernetes, Terraform, Cloud, SRE."/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<div class="wrapper">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge"><span class="dot"></span> Roadmap 2026–2027</div>
+    <h1>Platform Engineer<br/>Débutant → Expert</h1>
+    <p>Un plan d'action structuré, enrichi de ressources premium, pour maîtriser le métier de Platform Engineer et décrocher un poste international remote.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-value">5</div><div class="stat-label">Phases</div></div>
+      <div class="stat"><div class="stat-value">20+</div><div class="stat-label">Compétences</div></div>
+      <div class="stat"><div class="stat-value">18</div><div class="stat-label">Mois</div></div>
+      <div class="stat"><div class="stat-value">4</div><div class="stat-label">Certifs cibles</div></div>
+    </div>
+  </header>
+
+  <!-- PROGRESS -->
+  <div class="global-progress">
+    <div class="progress-label">
+      <span>Progression globale</span>
+      <span id="progress-count">0/0 compétences</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-strip">
+    <div class="tl-seg tl-1 active" onclick="setPhase(0)"><strong>Phase 1</strong><span>Jan–Juin 2026</span></div>
+    <div class="tl-seg tl-2" onclick="setPhase(1)"><strong>Phase 2</strong><span>Juil–Août 2026</span></div>
+    <div class="tl-seg tl-3" onclick="setPhase(2)"><strong>Phase 3</strong><span>Sep–Déc 2026</span></div>
+    <div class="tl-seg tl-4" onclick="setPhase(3)"><strong>Phase 4</strong><span>Jan–Mai 2027</span></div>
+    <div class="tl-seg tl-5" onclick="setPhase(4)"><strong>Phase 5</strong><span>Juin–Sep 2027</span></div>
+  </div>
+
+  <!-- PHASE NAV -->
+  <nav class="phase-nav">
+    <button class="ph-btn ph-btn-1 active" onclick="setPhase(0)"><span class="ph-num">1</span> Fondations</button>
+    <button class="ph-btn ph-btn-2" onclick="setPhase(1)"><span class="ph-num">2</span> Stage ANTIC</button>
+    <button class="ph-btn ph-btn-3" onclick="setPhase(2)"><span class="ph-num">3</span> Kubernetes &amp; Cloud</button>
+    <button class="ph-btn ph-btn-4" onclick="setPhase(3)"><span class="ph-num">4</span> Mini-Senior</button>
+    <button class="ph-btn ph-btn-5" onclick="setPhase(4)"><span class="ph-num">5</span> Marché Global</button>
+  </nav>
+
+  <!-- LÉGENDE -->
+  <div class="res-legend">
+    <span style="color:var(--text-secondary);font-weight:600;">Ressources :</span>
+    <span class="legend-item">📺 YouTube</span>
+    <span class="legend-item">📚 Doc officielle</span>
+    <span class="legend-item">🎓 Cours</span>
+    <span class="legend-item">🔧 Outil pratique</span>
+    <span class="legend-item">📖 Livre</span>
+  </div>
+
+  <!-- ══════════════════ PHASE 1 ══════════════════ -->
+  <div class="phase-card active" id="pc-0">
+    <div class="phase-header ph1">
+      <div class="ph-icon">🏗️</div>
+      <div>
+        <p class="phase-title">Phase 1 — Fondations solides</p>
+        <p class="phase-sub">Maîtriser les bases indispensables avant le stage. Sans ces fondations, tout le reste s'effondre. Un Platform Engineer vit dans le terminal et pense en systèmes.</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-duration">Jan → Juin 2026</div>
+        <div class="phase-skills-count">6 skills</div>
+      </div>
+    </div>
+    <div class="skill-list">
+
+      <!-- SKILL 1.1 -->
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🐧 Linux avancé &amp; Shell scripting</p>
+            <p class="skill-desc">Processus, permissions, systemd, cron, journald, namespaces, cgroups. Un Platform Engineer vit dans le terminal — maîtrise bash et ses subtilités.</p>
+          </div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/c/LearnLinuxTV" target="_blank"><span class="ico">📺</span> LearnLinuxTV</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=oxuRxtrO2Ag" target="_blank"><span class="ico">📺</span> Bash Scripting Full Course</a>
+          <a class="res-link doc" href="https://linuxjourney.com" target="_blank"><span class="ico">📚</span> Linux Journey</a>
+          <a class="res-link course" href="https://www.udemy.com/course/linux-mastery/" target="_blank"><span class="ico">🎓</span> Linux Mastery (Udemy)</a>
+          <a class="res-link book" href="https://www.tldp.org/LDP/abs/html/" target="_blank"><span class="ico">📖</span> Advanced Bash-Scripting Guide</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s1-1"/>
+          <label class="check-label" for="s1-1"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <!-- SKILL 1.2 -->
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🌐 Réseaux — TCP/IP, DNS, HTTP/S, TLS</p>
+            <p class="skill-desc">Load balancers, proxies, certificats SSL, subnetting, BGP basics. Comprendre ce qui se passe quand tu tapes une URL dans un navigateur — en détail.</p>
+          </div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=IPvYjXCsTg8" target="_blank"><span class="ico">📺</span> Networking – NetworkChuck</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=qiQR5rTSshw" target="_blank"><span class="ico">📺</span> Computer Networking – freeCodeCamp</a>
+          <a class="res-link doc" href="https://www.cloudflare.com/learning/" target="_blank"><span class="ico">📚</span> Cloudflare Learning Center</a>
+          <a class="res-link book" href="https://www.amazon.com/Computer-Networks-Tanenbaum-International-Economy/dp/9332518742" target="_blank"><span class="ico">📖</span> Computer Networks – Tanenbaum</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s1-2"/>
+          <label class="check-label" for="s1-2"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <!-- SKILL 1.3 -->
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🐳 Docker maîtrisé</p>
+            <p class="skill-desc">Dockerfile optimisé, multi-stage builds, docker-compose, volumes, networks, healthchecks, registries. Pas juste "ça marche" — optimisation image, sécurité, best practices.</p>
+          </div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=3c-iBn73dDE" target="_blank"><span class="ico">📺</span> Docker Full Course – TechWorld with Nana</a>
+          <a class="res-link doc" href="https://docs.docker.com/get-started/" target="_blank"><span class="ico">📚</span> Docker Official Docs</a>
+          <a class="res-link tool" href="https://labs.play-with-docker.com/" target="_blank"><span class="ico">🔧</span> Play with Docker (labs)</a>
+          <a class="res-link course" href="https://www.udemy.com/course/docker-mastery/" target="_blank"><span class="ico">🎓</span> Docker Mastery – Bret Fisher</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s1-3"/>
+          <label class="check-label" for="s1-3"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <!-- SKILL 1.4 -->
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🔀 Git avancé &amp; GitOps mindset</p>
+            <p class="skill-desc">Branching strategies (Gitflow, trunk-based), rebase, cherry-pick, hooks, monorepos, submodules. Git est la colonne vertébrale du Platform Engineering moderne.</p>
+          </div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=Uszj_k0DGsg" target="_blank"><span class="ico">📺</span> Git &amp; GitHub Full Course – freeCodeCamp</a>
+          <a class="res-link doc" href="https://git-scm.com/book/en/v2" target="_blank"><span class="ico">📖</span> Pro Git Book (gratuit)</a>
+          <a class="res-link tool" href="https://learngitbranching.js.org/" target="_blank"><span class="ico">🔧</span> Learn Git Branching (interactif)</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=RGOj5yH7evk" target="_blank"><span class="ico">📺</span> Git for Professionals – freeCodeCamp</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s1-4"/>
+          <label class="check-label" for="s1-4"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <!-- SKILL 1.5 -->
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🐍 Python pour l'automatisation</p>
+            <p class="skill-desc">Scripts d'ops, manipulation d'APIs REST, parsing de logs, boto3 (AWS SDK), Fabric, Paramiko. Ton couteau suisse quotidien en tant que Platform Engineer.</p>
+          </div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=_uQrJ0TkZlc" target="_blank"><span class="ico">📺</span> Python Full Course – Programming with Mosh</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=eWRfhZUzrAc" target="_blank"><span class="ico">📺</span> Python Automation – Tech With Tim</a>
+          <a class="res-link book" href="https://automatetheboringstuff.com/" target="_blank"><span class="ico">📖</span> Automate the Boring Stuff (gratuit)</a>
+          <a class="res-link doc" href="https://realpython.com/" target="_blank"><span class="ico">📚</span> Real Python</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s1-5"/>
+          <label class="check-label" for="s1-5"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <!-- SKILL 1.6 -->
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">📝 YAML &amp; JSON — Maîtrise absolue</p>
+            <p class="skill-desc">Tout en Platform Engineering est du YAML ou du JSON : Kubernetes manifests, CI/CD pipelines, Terraform, Ansible. Apprends à lire et écrire sans erreur.</p>
+          </div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=1uFVr15xDGg" target="_blank"><span class="ico">📺</span> YAML Tutorial – TechWorld with Nana</a>
+          <a class="res-link tool" href="https://yaml.org/spec/1.2.2/" target="_blank"><span class="ico">📚</span> YAML Spec officielle</a>
+          <a class="res-link tool" href="https://www.yamllint.com/" target="_blank"><span class="ico">🔧</span> YAMLlint (validator)</a>
+          <a class="res-link tool" href="https://jsonlint.com/" target="_blank"><span class="ico">🔧</span> JSONlint</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s1-6"/>
+          <label class="check-label" for="s1-6"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Objectif concret :</strong> À la fin de cette phase, tu dois pouvoir containeriser n'importe quelle app, écrire un script bash qui automatise une tâche système, et expliquer précisément ce qui se passe quand tu tapes une URL dans un browser — de la résolution DNS jusqu'au rendu HTML.</div>
+    </div>
+    <div class="phase-nav-footer">
+      <button class="nav-btn" id="btn-prev" onclick="prevPhase()" disabled>← Précédent</button>
+      <button class="nav-btn" onclick="nextPhase()">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════ PHASE 2 ══════════════════ -->
+  <div class="phase-card" id="pc-1">
+    <div class="phase-header ph2">
+      <div class="ph-icon">🏢</div>
+      <div>
+        <p class="phase-title">Phase 2 — Stage ANTIC</p>
+        <p class="phase-sub">Transformer ton stage en tremplin. Apprendre ET livrer de la valeur réelle. Ne sois pas passif — identifie un problème et propose une solution automatisée.</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-duration">Juil → Août 2026</div>
+        <div class="phase-skills-count">5 skills</div>
+      </div>
+    </div>
+    <div class="skill-list">
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">⚙️ CI/CD — Jenkins &amp; GitHub Actions</p>
+            <p class="skill-desc">Construire un pipeline end-to-end : lint → test → build → docker push → deploy. Comprendre les concepts : artifacts, stages, parallelism, environments, secrets.</p>
+          </div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=6YZvp2GwT0A" target="_blank"><span class="ico">📺</span> Jenkins Full Course – Edureka</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=R8_veQiYBjI" target="_blank"><span class="ico">📺</span> GitHub Actions – TechWorld with Nana</a>
+          <a class="res-link doc" href="https://docs.github.com/en/actions" target="_blank"><span class="ico">📚</span> GitHub Actions Docs</a>
+          <a class="res-link tool" href="https://www.jenkins.io/doc/book/" target="_blank"><span class="ico">📚</span> Jenkins Handbook</a>
+          <a class="res-link course" href="https://www.udemy.com/course/jenkins-from-zero-to-hero/" target="_blank"><span class="ico">🎓</span> Jenkins Zero to Hero (Udemy)</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s2-1"/>
+          <label class="check-label" for="s2-1"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🤖 Ansible — Configuration as Code</p>
+            <p class="skill-desc">Playbooks, roles, inventory, Ansible Vault, AWX. Automatiser la configuration de serveurs. Très utilisé dans les institutions africaines (ANTIC, Orange, MTN).</p>
+          </div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=1id6ERvfozo" target="_blank"><span class="ico">📺</span> Ansible Full Course – TechWorld with Nana</a>
+          <a class="res-link doc" href="https://docs.ansible.com/" target="_blank"><span class="ico">📚</span> Ansible Official Docs</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=w9eCU4bGgjQ" target="_blank"><span class="ico">📺</span> Ansible for Beginners – KodeKloud</a>
+          <a class="res-link tool" href="https://galaxy.ansible.com/" target="_blank"><span class="ico">🔧</span> Ansible Galaxy (roles)</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s2-2"/>
+          <label class="check-label" for="s2-2"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">📊 Monitoring de base — Prometheus &amp; Grafana</p>
+            <p class="skill-desc">Installer et configurer le stack de monitoring. Node Exporter, Alertmanager, dashboards. Proposer des dashboards à l'ANTIC = impact visible et immédiat.</p>
+          </div>
+          <span class="skill-tag tag-obs">Observabilité</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=h4Sl21AKiDg" target="_blank"><span class="ico">📺</span> Prometheus &amp; Grafana – TechWorld with Nana</a>
+          <a class="res-link doc" href="https://prometheus.io/docs/introduction/overview/" target="_blank"><span class="ico">📚</span> Prometheus Docs</a>
+          <a class="res-link tool" href="https://grafana.com/grafana/dashboards/" target="_blank"><span class="ico">🔧</span> Grafana Dashboard Gallery</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=WVSiO2DdBkA" target="_blank"><span class="ico">📺</span> Grafana Complete Tutorial</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s2-3"/>
+          <label class="check-label" for="s2-3"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">📄 Documentation technique — ADRs &amp; Runbooks</p>
+            <p class="skill-desc">Écrire des Architecture Decision Records, runbooks d'incident, et post-mortems. Rare chez les juniors, très valorisé par les équipes seniors. Utilise Markdown + Confluence/Notion.</p>
+          </div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=rwfXkSjFhzc" target="_blank"><span class="ico">📺</span> How to write technical docs – Fireship</a>
+          <a class="res-link doc" href="https://adr.github.io/" target="_blank"><span class="ico">📚</span> ADR GitHub (templates)</a>
+          <a class="res-link tool" href="https://www.notion.so" target="_blank"><span class="ico">🔧</span> Notion (documentation)</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s2-4"/>
+          <label class="check-label" for="s2-4"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🔐 Bases de la sécurité système</p>
+            <p class="skill-desc">SSH hardening, firewall (iptables/nftables), gestion des secrets (pas de secrets dans le code !), fail2ban, principe du moindre privilège.</p>
+          </div>
+          <span class="skill-tag tag-sec">Sécurité</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=lsa96v6YDFY" target="_blank"><span class="ico">📺</span> Linux Security – NetworkChuck</a>
+          <a class="res-link doc" href="https://www.cyberciti.biz/tips/linux-security.html" target="_blank"><span class="ico">📚</span> Linux Security Tips</a>
+          <a class="res-link course" href="https://tryhackme.com/" target="_blank"><span class="ico">🎓</span> TryHackMe (labs sécurité)</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s2-5"/>
+          <label class="check-label" for="s2-5"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">🚀</span>
+      <div><strong>Stratégie stage :</strong> Identifie un processus manuel répétitif à l'ANTIC et propose de l'automatiser. Un script Ansible ou un pipeline CI/CD livré = une réalisation concrète sur ton CV et LinkedIn. Ne sois jamais passif.</div>
+    </div>
+    <div class="phase-nav-footer">
+      <button class="nav-btn" onclick="prevPhase()">← Précédent</button>
+      <button class="nav-btn" onclick="nextPhase()">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-card" id="pc-2">
+    <div class="phase-header ph3">
+      <div class="ph-icon">☸️</div>
+      <div>
+        <p class="phase-title">Phase 3 — Kubernetes &amp; Cloud</p>
+        <p class="phase-sub">Le cœur du métier. Kubernetes est incontournable dans toute big tech. Vise la CKA et une certification cloud avant décembre 2026.</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-duration">Sep → Déc 2026</div>
+        <div class="phase-skills-count">5 skills</div>
+      </div>
+    </div>
+    <div class="skill-list">
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">☸️ Kubernetes — de zéro à opérationnel</p>
+            <p class="skill-desc">Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, HPA, RBAC, NetworkPolicies. Prépare la CKA. Pratique sur KillerCoda et kind/minikube.</p>
+          </div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=X48VuDVv0do" target="_blank"><span class="ico">📺</span> Kubernetes Full Course – TechWorld with Nana</a>
+          <a class="res-link yt" href="https://www.youtube.com/c/KodeKloud" target="_blank"><span class="ico">📺</span> KodeKloud (CKA prep)</a>
+          <a class="res-link tool" href="https://killercoda.com/killer-shell-cka" target="_blank"><span class="ico">🔧</span> KillerCoda CKA Labs</a>
+          <a class="res-link doc" href="https://kubernetes.io/docs/home/" target="_blank"><span class="ico">📚</span> Kubernetes Official Docs</a>
+          <a class="res-link course" href="https://www.udemy.com/course/certified-kubernetes-administrator-with-practice-tests/" target="_blank"><span class="ico">🎓</span> CKA with Practice Tests (Udemy)</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s3-1"/>
+          <label class="check-label" for="s3-1"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🏗️ Terraform — Infrastructure as Code</p>
+            <p class="skill-desc">Providers, state management, modules, workspaces, remote backends, import. Le standard de facto IaC dans les big techs. Vise la certification HashiCorp Terraform Associate.</p>
+          </div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=SLB_c_ayRMo" target="_blank"><span class="ico">📺</span> Terraform Full Course – freeCodeCamp</a>
+          <a class="res-link doc" href="https://developer.hashicorp.com/terraform/docs" target="_blank"><span class="ico">📚</span> Terraform Docs officielles</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=7xngnjfIlK4" target="_blank"><span class="ico">📺</span> Terraform Crash Course – Traversy</a>
+          <a class="res-link tool" href="https://registry.terraform.io/" target="_blank"><span class="ico">🔧</span> Terraform Registry</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s3-2"/>
+          <label class="check-label" for="s3-2"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">☁️ AWS ou GCP — un cloud maîtrisé</p>
+            <p class="skill-desc">EC2, VPC, IAM, S3, EKS (AWS) ou GKE, Cloud Run, IAM (GCP). Vise AWS SAA ou GCP ACE. AWS a plus d'offres d'emploi, GCP a les meilleures ressources gratuites.</p>
+          </div>
+          <span class="skill-tag tag-cloud">Cloud</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=ulprqHHWlng" target="_blank"><span class="ico">📺</span> AWS Full Course – freeCodeCamp</a>
+          <a class="res-link yt" href="https://www.youtube.com/c/GoogleCloudTech" target="_blank"><span class="ico">📺</span> Google Cloud Tech (officiel)</a>
+          <a class="res-link tool" href="https://aws.amazon.com/free/" target="_blank"><span class="ico">🔧</span> AWS Free Tier</a>
+          <a class="res-link course" href="https://www.exampro.co/" target="_blank"><span class="ico">🎓</span> ExamPro (AWS/GCP certifs)</a>
+          <a class="res-link tool" href="https://cloud.google.com/free" target="_blank"><span class="ico">🔧</span> GCP Free Tier ($300)</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s3-3"/>
+          <label class="check-label" for="s3-3"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">⛵ Helm — Package Manager Kubernetes</p>
+            <p class="skill-desc">Créer et déployer des Helm charts, templating, values overrides, chart repositories, hooks. Incontournable dans tous les clusters K8s de production.</p>
+          </div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=-ykwb1d0DXU" target="_blank"><span class="ico">📺</span> Helm Full Course – TechWorld with Nana</a>
+          <a class="res-link doc" href="https://helm.sh/docs/" target="_blank"><span class="ico">📚</span> Helm Docs officielles</a>
+          <a class="res-link tool" href="https://artifacthub.io/" target="_blank"><span class="ico">🔧</span> Artifact Hub (charts)</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s3-4"/>
+          <label class="check-label" for="s3-4"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🔁 ArgoCD — GitOps en production</p>
+            <p class="skill-desc">Déploiement déclaratif basé sur Git, ApplicationSets, Rollouts (canary/blue-green), RBAC, multi-cluster. Le pattern GitOps est le standard actuel en Platform Engineering.</p>
+          </div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=MeU5_k9ssrs" target="_blank"><span class="ico">📺</span> ArgoCD Tutorial – TechWorld with Nana</a>
+          <a class="res-link doc" href="https://argo-cd.readthedocs.io/en/stable/" target="_blank"><span class="ico">📚</span> ArgoCD Docs</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=c4v7wGqKcEY" target="_blank"><span class="ico">📺</span> GitOps with ArgoCD – DevOps Toolkit</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s3-5"/>
+          <label class="check-label" for="s3-5"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">🏆</span>
+      <div><strong>Certification cible :</strong> Passe la CKA avant décembre 2026. C'est le signal fort sur un CV junior. Coût ~$395 — vise les promos Linux Foundation (Black Friday). Utilise KillerCoda gratuitement pour t'entraîner tous les jours.</div>
+    </div>
+    <div class="phase-nav-footer">
+      <button class="nav-btn" onclick="prevPhase()">← Précédent</button>
+      <button class="nav-btn" onclick="nextPhase()">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-card" id="pc-3">
+    <div class="phase-header ph4">
+      <div class="ph-icon">🧠</div>
+      <div>
+        <p class="phase-title">Phase 4 — Niveau Mini-Senior</p>
+        <p class="phase-sub">Se différencier des autres juniors. Construire des projets démontrables. Apprendre le langage des big techs : SLOs, error budgets, platform thinking.</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-duration">Jan → Mai 2027</div>
+        <div class="phase-skills-count">5 skills</div>
+      </div>
+    </div>
+    <div class="skill-list">
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🔭 Observabilité avancée — OpenTelemetry, Loki, Tempo</p>
+            <p class="skill-desc">Traces distribuées, logs centralisés, alerting intelligent. La triade : Metrics (Prometheus) + Logs (Loki) + Traces (Tempo/Jaeger). OpenTelemetry est le nouveau standard.</p>
+          </div>
+          <span class="skill-tag tag-obs">Observabilité</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=r8UvWSX3KA8" target="_blank"><span class="ico">📺</span> OpenTelemetry – TechWorld with Nana</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=h_GGd7HfKQ8" target="_blank"><span class="ico">📺</span> Grafana Loki Full Course</a>
+          <a class="res-link doc" href="https://opentelemetry.io/docs/" target="_blank"><span class="ico">📚</span> OpenTelemetry Docs</a>
+          <a class="res-link tool" href="https://grafana.com/oss/tempo/" target="_blank"><span class="ico">🔧</span> Grafana Tempo</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s4-1"/>
+          <label class="check-label" for="s4-1"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🛡️ DevSecOps &amp; Sécurité plateforme</p>
+            <p class="skill-desc">SAST/DAST dans les pipelines, scanning d'images Docker (Trivy), secrets management (Vault, SOPS), OPA/Gatekeeper pour la policy-as-code en K8s.</p>
+          </div>
+          <span class="skill-tag tag-sec">Sécurité</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=oBf5lrmquYI" target="_blank"><span class="ico">📺</span> DevSecOps Full Course – Techno Tim</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=Oz3rvW-HFfY" target="_blank"><span class="ico">📺</span> HashiCorp Vault – NetworkChuck</a>
+          <a class="res-link tool" href="https://github.com/aquasecurity/trivy" target="_blank"><span class="ico">🔧</span> Trivy (image scanner)</a>
+          <a class="res-link doc" href="https://developer.hashicorp.com/vault/docs" target="_blank"><span class="ico">📚</span> Vault Docs</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s4-2"/>
+          <label class="check-label" for="s4-2"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">📈 SRE Principles — SLOs, Error Budgets, Post-mortems</p>
+            <p class="skill-desc">Le langage des big techs. SLI/SLO/SLA, error budgets, blameless post-mortems, chaos engineering basics. Lire le SRE Book de Google (gratuit en ligne).</p>
+          </div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=LKpIirL8f-I" target="_blank"><span class="ico">📺</span> SRE Introduction – Google Cloud Tech</a>
+          <a class="res-link book" href="https://sre.google/sre-book/table-of-contents/" target="_blank"><span class="ico">📖</span> SRE Book – Google (gratuit)</a>
+          <a class="res-link book" href="https://sre.google/workbook/table-of-contents/" target="_blank"><span class="ico">📖</span> SRE Workbook – Google</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=uTEL8Ff1Zvk" target="_blank"><span class="ico">📺</span> SLOs in Practice – Google SRE</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s4-3"/>
+          <label class="check-label" for="s4-3"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🎭 Platform Engineering avec Backstage (IDP)</p>
+            <p class="skill-desc">Construire un Internal Developer Portal. Backstage (Spotify) est le standard big tech pour l'IDP. Plugins, software catalog, TechDocs, scaffolding templates.</p>
+          </div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=85TQEpNCaU0" target="_blank"><span class="ico">📺</span> Backstage Developer Portal – Viktor Farcic</a>
+          <a class="res-link doc" href="https://backstage.io/docs/overview/what-is-backstage" target="_blank"><span class="ico">📚</span> Backstage Docs officielles</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=rRyphD8sNHU" target="_blank"><span class="ico">📺</span> Platform Engineering – CNCF</a>
+          <a class="res-link tool" href="https://platformengineering.org/" target="_blank"><span class="ico">🔧</span> Platform Engineering community</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s4-4"/>
+          <label class="check-label" for="s4-4"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">💻 Portfolio GitHub — Projet open source ops</p>
+            <p class="skill-desc">Un cluster K8s self-hosted documenté, un module Terraform publié, une GitHub Action réutilisable, un IDP Backstage minimal. C'est ton CV vivant — ce que tu montres en entretien.</p>
+          </div>
+          <span class="skill-tag tag-strat">Portfolio</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=7oLqI9ufmfs" target="_blank"><span class="ico">📺</span> Home Lab K8s Cluster – Techno Tim</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=X_pFKMKqnMg" target="_blank"><span class="ico">📺</span> Build DevOps Portfolio – TechWorld</a>
+          <a class="res-link doc" href="https://docs.github.com/en/get-started/writing-on-github" target="_blank"><span class="ico">📚</span> GitHub README best practices</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s4-5"/>
+          <label class="check-label" for="s4-5"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">🔥</span>
+      <div><strong>Projet phare :</strong> Une plateforme interne complète sur GitHub — Terraform pour le cloud, ArgoCD pour le GitOps, Prometheus+Grafana+Loki pour l'observabilité, Backstage pour l'IDP. Documentation complète en anglais. C'est ce que tu montres en entretien à la place d'un diplôme.</div>
+    </div>
+    <div class="phase-nav-footer">
+      <button class="nav-btn" onclick="prevPhase()">← Précédent</button>
+      <button class="nav-btn" onclick="nextPhase()">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase-card" id="pc-4">
+    <div class="phase-header ph5">
+      <div class="ph-icon">🌍</div>
+      <div>
+        <p class="phase-title">Phase 5 — Marché Global &amp; Remote</p>
+        <p class="phase-sub">Préparer l'obtention du diplôme et attaquer le marché international. Certifications, entretiens techniques, présence publique et stratégie remote depuis le Cameroun.</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-duration">Juin → Sep 2027</div>
+        <div class="phase-skills-count">4 skills</div>
+      </div>
+    </div>
+    <div class="skill-list">
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🏅 Certifications — Roadmap par priorité</p>
+            <p class="skill-desc">CKA (must-have), AWS SAA ou GCP ACE (choisir un), HashiCorp Terraform Associate (bonus). Chaque certif = +20–40% salaire et signal fort aux recruteurs internationaux.</p>
+          </div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link course" href="https://www.youtube.com/c/KodeKloud" target="_blank"><span class="ico">🎓</span> KodeKloud — toutes certifs DevOps</a>
+          <a class="res-link tool" href="https://killer.sh/" target="_blank"><span class="ico">🔧</span> killer.sh (simulateur CKA)</a>
+          <a class="res-link course" href="https://www.exampro.co/" target="_blank"><span class="ico">🎓</span> ExamPro (AWS/GCP/Terraform)</a>
+          <a class="res-link doc" href="https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/" target="_blank"><span class="ico">📚</span> CKA — Linux Foundation</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s5-1"/>
+          <label class="check-label" for="s5-1"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">💼 Trouver un emploi remote depuis le Cameroun</p>
+            <p class="skill-desc">Andela, Turing, Toptal, RemoteOK, WeWorkRemotely, LinkedIn (filtre "remote"). Ton fuseau horaire WAT est compatible Europe. Cible Allemagne, Pays-Bas, UK, Canada d'abord.</p>
+          </div>
+          <span class="skill-tag tag-strat">Stratégique</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link tool" href="https://andela.com" target="_blank"><span class="ico">🔧</span> Andela (Africa-focused)</a>
+          <a class="res-link tool" href="https://remoteok.com" target="_blank"><span class="ico">🔧</span> RemoteOK</a>
+          <a class="res-link tool" href="https://weworkremotely.com" target="_blank"><span class="ico">🔧</span> WeWorkRemotely</a>
+          <a class="res-link tool" href="https://www.turing.com" target="_blank"><span class="ico">🔧</span> Turing.com</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=Yt5mB1TIZM4" target="_blank"><span class="ico">📺</span> Remote jobs as African dev</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s5-2"/>
+          <label class="check-label" for="s5-2"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">🧩 Préparation entretiens techniques DevOps/Platform</p>
+            <p class="skill-desc">Scénarios troubleshooting K8s, questions système Linux, design de pipelines CI/CD, architecture cloud. Pratique sur KillerCoda et Pramp. Maîtrise l'anglais technique.</p>
+          </div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link tool" href="https://killercoda.com" target="_blank"><span class="ico">🔧</span> KillerCoda (labs interactifs)</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=Vf0hIwXkpBQ" target="_blank"><span class="ico">📺</span> DevOps Interview Prep – TechWorld with Nana</a>
+          <a class="res-link tool" href="https://www.pramp.com/" target="_blank"><span class="ico">🔧</span> Pramp (mock interviews)</a>
+          <a class="res-link doc" href="https://github.com/bregman-arie/devops-exercises" target="_blank"><span class="ico">📚</span> DevOps Exercises (GitHub 2k+ questions)</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s5-3"/>
+          <label class="check-label" for="s5-3"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-top">
+          <div>
+            <p class="skill-name">📣 Construire ta présence publique en ligne</p>
+            <p class="skill-desc">LinkedIn actif (articles tech en anglais), GitHub vert quotidien, contribuer à un projet open source CNCF. Les recruteurs viennent à toi — tu ne cherches plus, tu choisis.</p>
+          </div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <span class="res-label">Ressources</span>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=_-DMkTjGzCw" target="_blank"><span class="ico">📺</span> LinkedIn for Developers – Traversy Media</a>
+          <a class="res-link tool" href="https://contribute.cncf.io/" target="_blank"><span class="ico">🔧</span> CNCF — Contribute to Open Source</a>
+          <a class="res-link tool" href="https://dev.to/" target="_blank"><span class="ico">🔧</span> Dev.to (publier des articles)</a>
+          <a class="res-link yt" href="https://www.youtube.com/watch?v=G1DT_zsEDvA" target="_blank"><span class="ico">📺</span> Build your Dev Brand – Fireship</a>
+        </div>
+        <div class="skill-check">
+          <input type="checkbox" class="check-input" id="s5-4"/>
+          <label class="check-label" for="s5-4"><span class="check-box"></span> Marquer comme acquis</label>
+        </div>
+      </div>
+
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">🌟</span>
+      <div><strong>Réalité africaine :</strong> Le visa est souvent un frein pour les USA. Cible d'abord le remote avec des entreprises européennes (Allemagne, Pays-Bas, UK) ou des plateformes comme Andela. Avec 2–3 ans d'expérience remote, les opportunités d'expatriation s'ouvrent naturellement avec un sponsoring employeur.</div>
+    </div>
+    <div class="phase-nav-footer">
+      <button class="nav-btn" onclick="prevPhase()">← Précédent</button>
+      <button class="nav-btn" id="btn-next" disabled>Terminé 🎉</button>
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

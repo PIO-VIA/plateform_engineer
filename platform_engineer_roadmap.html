@@ -1,0 +1,339 @@
+
+<style>
+  * { box-sizing: border-box; }
+  .rm-wrap { padding: 16px 0; font-family: var(--font-sans); }
+  .phase-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+  .ph-btn { padding: 7px 14px; border-radius: 20px; border: 1.5px solid var(--color-border-secondary); background: var(--color-background-secondary); color: var(--color-text-secondary); font-size: 12px; cursor: pointer; transition: all .2s; font-family: var(--font-sans); font-weight: 400; }
+  .ph-btn.active { background: var(--color-background-primary); color: var(--color-text-primary); border-color: var(--color-border-primary); font-weight: 500; }
+  .phase-card { display: none; }
+  .phase-card.active { display: block; }
+  .phase-header { border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+  .phase-title { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+  .phase-sub { font-size: 12px; opacity: .75; margin: 0; }
+  .skill-list { display: flex; flex-direction: column; gap: 10px; }
+  .skill-item { background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); border-radius: 10px; padding: 14px 16px; }
+  .skill-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .skill-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 3px; }
+  .skill-desc { font-size: 12px; color: var(--color-text-secondary); margin: 0; line-height: 1.5; }
+  .skill-tag { font-size: 11px; border-radius: 6px; padding: 3px 8px; white-space: nowrap; font-weight: 500; flex-shrink: 0; }
+  .tag-core { background: #E6F1FB; color: #0C447C; }
+  .tag-diff { background: #EAF3DE; color: #27500A; }
+  .tag-cloud { background: #EEEDFE; color: #3C3489; }
+  .tag-obs { background: #FAEEDA; color: #633806; }
+  .skill-res { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--color-border-tertiary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .res-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--color-text-info); text-decoration: none; background: var(--color-background-info); border-radius: 6px; padding: 4px 10px; }
+  .res-link:hover { opacity: .8; }
+  .tip-box { background: var(--color-background-success); border: 1px solid var(--color-border-success); border-radius: 10px; padding: 12px 16px; margin-top: 16px; font-size: 12px; color: var(--color-text-success); line-height: 1.6; }
+  .tip-box strong { font-weight: 500; }
+  .p1-col { background: #E6F1FB; }
+  .p1-col .phase-title { color: #0C447C; }
+  .p1-col .phase-sub { color: #185FA5; }
+  .p2-col { background: #EAF3DE; }
+  .p2-col .phase-title { color: #27500A; }
+  .p2-col .phase-sub { color: #3B6D11; }
+  .p3-col { background: #EEEDFE; }
+  .p3-col .phase-title { color: #3C3489; }
+  .p3-col .phase-sub { color: #534AB7; }
+  .p4-col { background: #FAEEDA; }
+  .p4-col .phase-title { color: #633806; }
+  .p4-col .phase-sub { color: #854F0B; }
+  .p5-col { background: #FAECE7; }
+  .p5-col .phase-title { color: #712B13; }
+  .p5-col .phase-sub { color: #993C1D; }
+  .timeline { display: flex; gap: 0; margin-bottom: 20px; border-radius: 10px; overflow: hidden; border: 1px solid var(--color-border-tertiary); }
+  .tl-seg { flex: 1; padding: 8px 6px; text-align: center; font-size: 10px; cursor: pointer; transition: opacity .2s; }
+  .tl-seg:hover { opacity: .75; }
+  .tl-seg strong { display: block; font-size: 11px; font-weight: 500; margin-bottom: 2px; }
+</style>
+<div class="rm-wrap">
+  <div class="timeline">
+    <div class="tl-seg" style="background:#B5D4F4;color:#0C447C" onclick="setPhase(0)"><strong>Phase 1</strong>Jan–Juin 2026</div>
+    <div class="tl-seg" style="background:#9FE1CB;color:#085041" onclick="setPhase(1)"><strong>Phase 2</strong>Juil–Août 2026</div>
+    <div class="tl-seg" style="background:#AFA9EC;color:#3C3489" onclick="setPhase(2)"><strong>Phase 3</strong>Sep–Déc 2026</div>
+    <div class="tl-seg" style="background:#FAC775;color:#633806" onclick="setPhase(3)"><strong>Phase 4</strong>Jan–Mai 2027</div>
+    <div class="tl-seg" style="background:#F5C4B3;color:#712B13" onclick="setPhase(4)"><strong>Phase 5</strong>Juin–Sep 2027</div>
+  </div>
+  <div class="phase-nav">
+    <button class="ph-btn active" onclick="setPhase(0)">Phase 1 — Fondations</button>
+    <button class="ph-btn" onclick="setPhase(1)">Phase 2 — Stage ANTIC</button>
+    <button class="ph-btn" onclick="setPhase(2)">Phase 3 — Kubernetes & CI/CD</button>
+    <button class="ph-btn" onclick="setPhase(3)">Phase 4 — Mini-Senior</button>
+    <button class="ph-btn" onclick="setPhase(4)">Phase 5 — Marché global</button>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-card active" id="pc-0">
+    <div class="phase-header p1-col">
+      <p class="phase-title">Phase 1 — Fondations solides (Jan → Juin 2026)</p>
+      <p class="phase-sub">Maîtriser les bases indispensables avant le stage. Sans ces fondations, tout le reste s'effondre.</p>
+    </div>
+    <div class="skill-list">
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Linux avancé & Shell scripting</p><p class="skill-desc">Processus, permissions, systemd, cron. Un Platform Engineer vit dans le terminal.</p></div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/c/LearnLinuxTV" target="_blank">▶ LearnLinuxTV (YouTube)</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=oxuRxtrO2Ag" target="_blank">▶ Bash Scripting Full Course</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Réseaux (TCP/IP, DNS, HTTP, TLS)</p><p class="skill-desc">Load balancers, proxies, certificats. Packet Tracer t'a donné la base — approfondis maintenant.</p></div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=IPvYjXCsTg8" target="_blank">▶ Networking fundamentals – NetworkChuck</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Docker maîtrisé</p><p class="skill-desc">Dockerfile optimisé, multi-stage builds, docker-compose, volumes, networks. Pas juste "ça marche".</p></div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=3c-iBn73dDE" target="_blank">▶ Docker Full Course – TechWorld with Nana</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Git avancé & GitOps mindset</p><p class="skill-desc">Branching strategies, rebase, cherry-pick, hooks, monorepos. Git est la colonne vertébrale du Platform Engineering.</p></div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=Uszj_k0DGsg" target="_blank">▶ Git & GitHub Full Course – freeCodeCamp</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Python pour l'automatisation</p><p class="skill-desc">Scripts d'ops, manipulation d'APIs REST, parsing de logs, boto3 (AWS SDK). Ton couteau suisse quotidien.</p></div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=_uQrJ0TkZlc" target="_blank">▶ Python Full Course – Programming with Mosh</a>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box"><strong>Objectif concret :</strong> À la fin de cette phase, tu dois pouvoir containeriser n'importe quelle app, écrire un script bash qui automatise une tâche système, et expliquer ce qui se passe quand tu tapes une URL dans un browser.</div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-card" id="pc-1">
+    <div class="phase-header p2-col">
+      <p class="phase-title">Phase 2 — Stage ANTIC (Juil → Août 2026)</p>
+      <p class="phase-sub">Transformer ton stage en tremplin. Apprendre ET livrer de la valeur réelle.</p>
+    </div>
+    <div class="skill-list">
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">CI/CD avec Jenkins ou GitHub Actions</p><p class="skill-desc">Construire un pipeline end-to-end : test → build → deploy. Propose de l'implémenter pendant ton stage.</p></div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=6YZvp2GwT0A" target="_blank">▶ Jenkins Full Course – Edureka</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=R8_veQiYBjI" target="_blank">▶ GitHub Actions – TechWorld with Nana</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Ansible — Configuration as Code</p><p class="skill-desc">Automatiser la configuration de serveurs. Très utilisé dans les institutions africaines (ANTIC, Orange, MTN).</p></div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=1id6ERvfozo" target="_blank">▶ Ansible Full Course – TechWorld with Nana</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Documentation technique (ADRs, runbooks)</p><p class="skill-desc">Écrire des Architecture Decision Records et des runbooks d'incident. Rare chez les juniors, très valorisé.</p></div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=rwfXkSjFhzc" target="_blank">▶ How to write technical docs – Fireship</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Monitoring de base (Prometheus + Grafana)</p><p class="skill-desc">Installer et configurer un stack de monitoring. Proposer des dashboards à l'ANTIC = impact visible immédiat.</p></div>
+          <span class="skill-tag tag-obs">Observabilité</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=h4Sl21AKiDg" target="_blank">▶ Prometheus & Grafana – TechWorld with Nana</a>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box"><strong>Stratégie stage :</strong> Ne sois pas passif. Identifie un processus manuel répétitif à l'ANTIC et propose de l'automatiser. Un script Ansible ou un pipeline CI/CD livré pendant le stage = une réalisation concrète sur ton CV et LinkedIn.</div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-card" id="pc-2">
+    <div class="phase-header p3-col">
+      <p class="phase-title">Phase 3 — Kubernetes & Cloud (Sep → Déc 2026)</p>
+      <p class="phase-sub">Le cœur du métier. Kubernetes est incontournable dans toute big tech.</p>
+    </div>
+    <div class="skill-list">
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Kubernetes — de zéro à opérationnel</p><p class="skill-desc">Pods, Deployments, Services, Ingress, ConfigMaps, HPA, RBAC. Prépare la certification CKA.</p></div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=X48VuDVv0do" target="_blank">▶ Kubernetes Full Course – TechWorld with Nana</a>
+          <a class="res-link" href="https://www.youtube.com/c/KodeKloud" target="_blank">▶ KodeKloud (chaîne CKA)</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Terraform — Infrastructure as Code</p><p class="skill-desc">Provisionner des ressources cloud de façon reproductible. Le standard de facto dans les big techs.</p></div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=SLB_c_ayRMo" target="_blank">▶ Terraform Full Course – freeCodeCamp</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">AWS ou GCP (l'un des deux)</p><p class="skill-desc">EC2, VPC, IAM, S3, EKS (AWS) ou GKE (GCP). Vise la certification AWS SAA ou GCP ACE.</p></div>
+          <span class="skill-tag tag-cloud">Cloud</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=ulprqHHWlng" target="_blank">▶ AWS Full Course – freeCodeCamp</a>
+          <a class="res-link" href="https://www.youtube.com/c/GoogleCloudTech" target="_blank">▶ Google Cloud Tech (chaîne officielle)</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Helm — Package manager Kubernetes</p><p class="skill-desc">Créer et déployer des Helm charts. Incontournable dans tous les clusters K8s de production.</p></div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=-ykwb1d0DXU" target="_blank">▶ Helm Full Course – TechWorld with Nana</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">ArgoCD — GitOps</p><p class="skill-desc">Déploiement déclaratif basé sur Git. Le pattern GitOps est le standard actuel en Platform Engineering.</p></div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=MeU5_k9ssrs" target="_blank">▶ ArgoCD Tutorial – TechWorld with Nana</a>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box"><strong>Certification cible :</strong> Passe la CKA (Certified Kubernetes Administrator) avant décembre 2026. C'est le signal fort sur un CV junior qui indique que tu es sérieux. Coût ~$395 — vise les périodes de promo Linux Foundation (Black Friday).</div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-card" id="pc-3">
+    <div class="phase-header p4-col">
+      <p class="phase-title">Phase 4 — Niveau Mini-Senior (Jan → Mai 2027)</p>
+      <p class="phase-sub">Se différencier des autres juniors. Construire des projets démontrables et publics.</p>
+    </div>
+    <div class="skill-list">
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Observabilité avancée (OpenTelemetry, Loki)</p><p class="skill-desc">Traces distribuées, logs centralisés, alerting intelligent. La triade : Metrics + Logs + Traces.</p></div>
+          <span class="skill-tag tag-obs">Observabilité</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=r8UvWSX3KA8" target="_blank">▶ OpenTelemetry – TechWorld with Nana</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=h_GGd7HfKQ8" target="_blank">▶ Grafana Loki Full Course</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">DevSecOps & Sécurité plateforme</p><p class="skill-desc">SAST/DAST dans les pipelines, scanning d'images Docker (Trivy), secrets management (Vault, SOPS).</p></div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=oBf5lrmquYI" target="_blank">▶ DevSecOps Full Course – Techno Tim</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=Oz3rvW-HFfY" target="_blank">▶ HashiCorp Vault – NetworkChuck</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">SRE Principles (SLOs, error budgets, post-mortems)</p><p class="skill-desc">Le langage des big techs. Comprendre les SLI/SLO/SLA et écrire des post-mortems blameless.</p></div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=LKpIirL8f-I" target="_blank">▶ SRE Introduction – Google Cloud Tech</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Platform Engineering avec Backstage</p><p class="skill-desc">Construire un Internal Developer Portal. Backstage (Spotify) est le standard big tech pour l'IDP.</p></div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=85TQEpNCaU0" target="_blank">▶ Backstage Developer Portal – Viktor Farcic</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Projet open source sur GitHub (ton portfolio ops)</p><p class="skill-desc">Un cluster K8s self-hosted documenté, un Terraform module publié, une GitHub Action réutilisable. C'est ton CV vivant.</p></div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=7oLqI9ufmfs" target="_blank">▶ Build a Home Lab K8s Cluster – Techno Tim</a>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box"><strong>Projet phare à construire :</strong> Une plateforme interne complète sur GitHub — Terraform pour le cloud, ArgoCD pour le GitOps, Prometheus+Grafana pour le monitoring, Backstage pour l'IDP, avec une documentation complète en anglais. C'est ce que tu montres en entretien à la place d'un diplôme.</div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase-card" id="pc-4">
+    <div class="phase-header p5-col">
+      <p class="phase-title">Phase 5 — Entrée sur le marché global (Juin → Sep 2027)</p>
+      <p class="phase-sub">Préparer l'obtention du diplôme et attaquer le marché international.</p>
+    </div>
+    <div class="skill-list">
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Certifications à viser (par priorité)</p><p class="skill-desc">CKA (must-have), AWS SAA ou GCP ACE (choisir un), HashiCorp Terraform Associate (bonus).</p></div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/c/KodeKloud" target="_blank">▶ KodeKloud — toutes certifications DevOps</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Trouver du travail remote depuis le Cameroun</p><p class="skill-desc">Andela, Turing, Toptal, RemoteOK, WeWorkRemotely, LinkedIn (filtre "remote"). Ton fuseau horaire (WAT) est compatible avec l'Europe.</p></div>
+          <span class="skill-tag tag-diff">Stratégique</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://andela.com" target="_blank">▶ Andela (Africa-focused)</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=Yt5mB1TIZM4" target="_blank">▶ Remote jobs as African dev – Traversy Media</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Préparer les entretiens techniques DevOps</p><p class="skill-desc">Scénarios de troubleshooting K8s, questions système Linux, design de pipelines CI/CD. Pratique sur KillerCoda.</a></p></div>
+          <span class="skill-tag tag-core">Essentiel</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://killercoda.com" target="_blank">▶ KillerCoda (labs interactifs)</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=Vf0hIwXkpBQ" target="_blank">▶ DevOps Interview Prep – TechWorld with Nana</a>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top">
+          <div><p class="skill-name">Construire ta présence publique</p><p class="skill-desc">LinkedIn actif (articles tech en anglais), GitHub vert tous les jours, contribuer à un projet open source. Les recruteurs viennent à toi.</p></div>
+          <span class="skill-tag tag-diff">Différenciant</span>
+        </div>
+        <div class="skill-res">
+          <a class="res-link" href="https://www.youtube.com/watch?v=_-DMkTjGzCw" target="_blank">▶ LinkedIn for Developers – Traversy Media</a>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box"><strong>Réalité africaine :</strong> Le visa est souvent un frein pour les USA. Cible d'abord le remote avec des entreprises européennes (Allemagne, Pays-Bas, UK) ou des plateformes comme Andela. Une fois 2-3 ans d'expérience remote acquis, les opportunités d'expatriation s'ouvrent naturellement avec un sponsoring employeur.</div>
+  </div>
+</div>
+<script>
+function setPhase(i) {
+  document.querySelectorAll('.phase-card').forEach((c,j) => c.classList.toggle('active', i===j));
+  document.querySelectorAll('.ph-btn').forEach((b,j) => b.classList.toggle('active', i===j));
+}
+</script>
